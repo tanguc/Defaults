@@ -10,8 +10,6 @@ struct SettingsView: View {
         TabView {
             GeneralSettingsView()
                 .tabItem { Label("General", systemImage: "gearshape") }
-            PermissionsSettingsView()
-                .tabItem { Label("Permissions", systemImage: "lock.shield") }
             AboutSettingsView()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }

@@ -109,12 +109,11 @@ final class AppState: ObservableObject {
         case failure(String)
     }
 
-    /// Runs a shell command as root using the cached credential, so it never
-    /// prompts for a password as long as the user has authorized.
+    /// Runs a shell command as the logged-in user. Every setting in the catalogue
+    /// is a per-user preference domain: `defaults write` run through sudo landed in
+    /// root's preferences and never reached the user, so nothing runs as root.
     func runPrivileged(_ shellCommand: String) -> PrivilegedResult {
-        guard authGranted else { return .needsAuthorization }
-
-        let result = runSudo(["-n", "/bin/sh", "-c", shellCommand], password: nil)
+        let result = runUser(shellCommand)
         if result.status == 0 { return .success }
 
         let message = result.stderr
@@ -131,6 +130,24 @@ final class AppState: ObservableObject {
     private struct SudoResult {
         var status: Int32
         var stderr: String
+    }
+
+    private func runUser(_ shellCommand: String) -> SudoResult {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", shellCommand]
+        let errPipe = Pipe()
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = errPipe
+        do {
+            try process.run()
+        } catch {
+            return SudoResult(status: -1, stderr: error.localizedDescription)
+        }
+        let errData = errPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        return SudoResult(status: process.terminationStatus,
+                          stderr: String(data: errData, encoding: .utf8) ?? "")
     }
 
     private func runSudo(_ arguments: [String], password: String?) -> SudoResult {

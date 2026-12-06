@@ -142,10 +142,6 @@ struct SidebarView: View {
                 }
             }
             .listStyle(.sidebar)
-            
-            Divider().opacity(0.4)
-            
-            authorizeFooter
         }
         .frame(minWidth: 180, idealWidth: 200)
 

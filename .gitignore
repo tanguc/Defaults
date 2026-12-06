@@ -10,3 +10,6 @@ xcuserdata/
 
 # Local build output
 /dist/
+
+# local xcodebuild output
+build/

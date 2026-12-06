@@ -287,25 +287,25 @@ struct CommandDetailView: View {
             if target.contains("log out") {
                 presentAlert(
                     title: "Applied",
-                    message: "Executed with elevated privileges:\n\(writeCmd)\n\nThis change requires logging out and back in to take full effect.",
+                    message: "Executed:\n\(writeCmd)\n\nThis change requires logging out and back in to take full effect.",
                     style: .informational
                 )
             } else if target.contains("relaunch apps") {
                 presentAlert(
                     title: "Applied",
-                    message: "Executed with elevated privileges:\n\(writeCmd)\n\nYou may need to relaunch affected apps for the change to take effect.",
+                    message: "Executed:\n\(writeCmd)\n\nYou may need to relaunch affected apps for the change to take effect.",
                     style: .informational
                 )
             } else if commands.count > 1 {
                 presentAlert(
                     title: "Applied & Restarted",
-                    message: "Executed with elevated privileges:\n\(shellCmd)",
+                    message: "Executed:\n\(shellCmd)",
                     style: .informational
                 )
             } else {
                 presentAlert(
                     title: "Applied",
-                    message: "Executed with elevated privileges:\n\(writeCmd)",
+                    message: "Executed:\n\(writeCmd)",
                     style: .informational
                 )
             }
